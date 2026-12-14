@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>摸鱼礼物夜 · 2026 圣诞 8 人局</title>
+<style>
+  :root {
+    --green: #17402a;
+    --green-deep: #0e2d1d;
+    --red: #b5233a;
+    --gold: #d9a441;
+    --cream: #faf6ee;
+    --ink: #2d2a26;
+    --muted: #7a746a;
+    --line: #e8e0cd;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background-color: var(--cream);
+    background-image:
+      radial-gradient(rgba(23,64,42,.055) 1.2px, transparent 1.2px),
+      radial-gradient(rgba(181,35,58,.05) 1px, transparent 1px);
+    background-size: 26px 26px, 38px 38px;
+    background-position: 0 0, 13px 19px;
+    color: var(--ink);
+    line-height: 1.7;
+  }
+
+  /* 全页飘雪层 */
+  .snowlayer { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  .snowlayer .snow { position: absolute; top: -12px; animation: fall2 linear infinite; }
+  @keyframes fall2 {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    8% { opacity: .5; }
+    95% { opacity: .5; }
+    100% { transform: translateY(105vh) rotate(200deg); opacity: 0; }
+  }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    background: linear-gradient(160deg, var(--green-deep) 0%, var(--green) 60%, #1d5232 100%);
+    color: #fff;
+    text-align: center;
+    padding: 0 20px;
+    overflow: hidden;
+  }
+  /* 顶部灯串 */
+  .lights { display: flex; justify-content: center; gap: 26px; padding: 14px 0 6px; }
+  .lights i {
+    width: 9px; height: 9px; border-radius: 50%;
+    box-shadow: 0 0 8px 2px rgba(255,255,255,.25);
+  }
+  .lights i:nth-child(4n+1) { background: #ff6b6b; }
+  .lights i:nth-child(4n+2) { background: #ffd93d; }
+  .lights i:nth-child(4n+3) { background: #6bcbef; }
+  .lights i:nth-child(4n+4) { background: #95e08b; }
+
+  .hero .eyebrow {
+    display: inline-block;
+    font-size: 12px; letter-spacing: 3px;
+    color: var(--gold);
+    border: 1px solid rgba(217,164,65,.55);
+    border-radius: 20px;
+    padding: 4px 13px;
+    margin: 18px 0 12px;
+  }
+  .hero h1 {
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 30px;
+    letter-spacing: 5px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    text-shadow: 0 2px 12px rgba(0,0,0,.25);
+  }
+  .hero .sub { font-size: 13.5px; opacity: .9; letter-spacing: 1px; }
+  .hero .meta {
+    margin-top: 14px;
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 10px;
+  }
+  .hero .meta span {
+    font-size: 13px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2);
+    padding: 5px 14px; border-radius: 20px;
+    backdrop-filter: blur(2px);
+  }
+
+  /* 雪花动画 */
+  .snow { position: absolute; top: -10px; color: rgba(255,255,255,.7); pointer-events: none; animation: fall linear infinite; }
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: .8; }
+    100% { transform: translateY(420px) rotate(240deg); opacity: 0; }
+  }
+
+  /* hero 底部圣诞树+礼物 SVG 场景 */
+  .scene { display: block; width: 100%; max-width: 560px; margin: 22px auto 0; }
+
+  /* ---------- 主体 ---------- */
+  .wrap { max-width: 680px; margin: 18px auto 0; padding: 0 16px 60px; position: relative; z-index: 2; }
+
+  .panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 2px 14px rgba(30,40,30,.06);
+    padding: 22px 22px 18px;
+    margin-bottom: 18px;
+  }
+  .panel h2 {
+    font-family: "Songti SC", "STSong", serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--green);
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .panel h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  /* 时间轴 */
+  .tl { list-style: none; position: relative; padding-left: 8px; }
+  .tl::before {
+    content: ""; position: absolute; left: 105px; top: 20px; bottom: 20px;
+    width: 2px; background: var(--line);
+  }
+  .tl li { display: flex; gap: 14px; padding: 10px 0; position: relative; align-items: flex-start; }
+  .tl .time {
+    flex: 0 0 76px; text-align: right;
+    font-family: "Songti SC", serif;
+    color: var(--red); font-weight: 700; font-size: 15px;
+    padding-top: 9px;
+  }
+  .tl .ic {
+    flex: 0 0 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 1;
+    border: 2px solid #fff;
+    box-shadow: 0 1px 5px rgba(30,40,30,.15);
+  }
+  .tl .ic svg { width: 20px; height: 20px; }
+  .ic-g { background: #e6f0e8; color: var(--green); }
+  .ic-r { background: #fbe9e7; color: var(--red); }
+  .ic-y { background: #fdf3d7; color: #8a6d1a; }
+  .ic-b { background: #e8eefb; color: #2f5aa8; }
+  .tl .what { font-size: 14.5px; }
+  .tl .what { padding-top: 2px; }
+  .tl .what b { color: var(--green); }
+  .tl .what small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 1px; }
+
+  /* 行程内折叠 */
+  .lunch { margin-top: 6px; }
+  .lunch summary {
+    cursor: pointer; font-size: 13px; font-weight: 600; color: var(--red);
+    background: #fbe9e7; border-radius: 6px; padding: 6px 10px;
+    list-style: none; display: inline-block;
+  }
+  .lunch summary::before { content: "🍽️ "; }
+  .lunch summary::after { content: "（点开看 5 家候选）"; font-weight: 400; color: var(--muted); }
+  .lunch[open] summary::after { content: "（收起）"; }
+  .lunch .lunch-body { padding-top: 10px; }
+
+  /* 玩法步骤 */
+  .step { display: flex; gap: 14px; padding: 11px 0; border-bottom: 1px dashed var(--line); }
+  .step:last-of-type { border-bottom: none; }
+  .step .n {
+    flex: 0 0 32px; height: 32px; border-radius: 50%;
+    background: var(--red); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Songti SC", serif; font-weight: 700;
+  }
+  .step .t { font-size: 14.5px; }
+  .step .t b { color: var(--green); }
+  .step .t small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  .tip {
+    margin-top: 10px; font-size: 12.5px; color: var(--muted);
+    background: var(--cream); border-radius: 6px; padding: 8px 12px;
+  }
+
+  /* 主题脉络滚动彩带 */
+  .marquee {
+    overflow: hidden;
+    background: var(--green-deep);
+    border-top: 1px solid rgba(217,164,65,.35);
+    border-bottom: 1px solid rgba(217,164,65,.35);
+    padding: 10px 0;
+    position: relative; z-index: 2;
+  }
+  .mq-track { display: inline-flex; white-space: nowrap; animation: mq 26s linear infinite; }
+  .mq-track span { color: #ffe9bd; font-size: 13px; letter-spacing: 1px; margin-right: 10px; }
+  .mq-track i { color: rgba(255,233,189,.45); font-style: normal; margin-right: 10px; font-size: 12px; }
+  @keyframes mq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* 昼夜分场 */
+  .phase-head {
+    display: flex; align-items: baseline; gap: 10px;
+    margin-bottom: 12px;
+  }
+  .phase-head .ph-ic { font-size: 18px; }
+  .phase-head h2 { margin-bottom: 0 !important; }
+  .phase-head .ph-time { font-size: 12.5px; color: var(--muted); letter-spacing: 1px; }
+  .phase-night {
+    background: linear-gradient(165deg, #14301f 0%, #0d2318 100%);
+    background-image:
+      radial-gradient(rgba(255,255,255,.16) 1px, transparent 1px),
+      linear-gradient(165deg, #14301f 0%, #0d2318 100%);
+    background-size: 26px 26px, 100% 100%;
+    border-color: #1d3a2a;
+    color: #f2eee4;
+  }
+  .phase-night h2 { color: #ffd98a; }
+  .phase-night h2::after { background: rgba(255,217,138,.25); }
+  .phase-night .ph-time { color: rgba(242,238,228,.55); }
+  .phase-night .tl::before { background: rgba(255,255,255,.16); }
+  .phase-night .tl .time { color: #ffd98a; }
+  .phase-night .tl .what b { color: #ffe9bd; }
+  .phase-night .tl .what small { color: rgba(242,238,228,.6); }
+  .mini { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+  .mini td { border: 1px solid var(--line); padding: 5px 8px; color: var(--ink); }
+  .mini td:first-child { white-space: nowrap; color: var(--red); font-weight: 600; }
+
+  /* 午饭餐厅 */
+  .rest {
+    border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px 14px; margin-bottom: 10px;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .rest .rank {
+    flex: 0 0 26px; height: 26px; border-radius: 6px;
+    background: var(--green); color: #fff; font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; margin-top: 2px;
+  }
+  .rest.recommend .rank { background: var(--red); }
+  .rest h3 { font-size: 15px; color: var(--ink); }
+  .rest p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .rest .tags { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .rest .tags span {
+    font-size: 11.5px; padding: 2px 9px; border-radius: 12px;
+    background: #eef4ef; color: var(--green);
+  }
+  .rest .tags span.warn { background: #fbe9e7; color: var(--red); }
+  .book-note {
+    background: #fbe9e7; border: 1px solid #f3c6c0;
+    color: var(--red); font-size: 13px; font-weight: 600;
+    border-radius: 8px; padding: 10px 14px; margin-top: 4px;
+  }
+
+  /* 带什么 */
+  .bring { background: #fdf6e3; border: 1px solid #ecd9a0; }
+  .bring ul { list-style: none; }
+  .bring li { font-size: 14.5px; padding: 6px 0; display: flex; gap: 10px; align-items: baseline; }
+  .bring li b { white-space: nowrap; }
+  .bring li::before { content: "🎁"; }
+
+  footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 26px; letter-spacing: 1px; }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 26px; letter-spacing: 4px; }
+    .tl::before { left: 97px; }
+    .tl .time { flex-basis: 68px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="snowlayer" aria-hidden="true">
+  <span class="snow" style="left:5%;  animation-duration:14s; animation-delay:0s;   font-size:12px">❄</span>
+  <span class="snow" style="left:15%; animation-duration:18s; animation-delay:3s;   font-size:9px">❄</span>
+  <span class="snow" style="left:28%; animation-duration:16s; animation-delay:6s;   font-size:13px">❄</span>
+  <span class="snow" style="left:41%; animation-duration:20s; animation-delay:1s;   font-size:10px">❄</span>
+  <span class="snow" style="left:53%; animation-duration:15s; animation-delay:8s;   font-size:12px">❄</span>
+  <span class="snow" style="left:64%; animation-duration:19s; animation-delay:4s;   font-size:9px">❄</span>
+  <span class="snow" style="left:76%; animation-duration:16s; animation-delay:10s;  font-size:13px">❄</span>
+  <span class="snow" style="left:88%; animation-duration:14s; animation-delay:2s;   font-size:10px">❄</span>
+  <span class="snow" style="left:95%; animation-duration:21s; animation-delay:7s;   font-size:11px">❄</span>
+</div>
+
+<section class="hero">
+  <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="eyebrow">2026 · 圣 诞 八 人 局</div>
+  <h1>雪夜礼物漂流</h1>
+  <p class="sub">圣诞精灵工厂 · 礼物漂流夜班</p>
+  <div class="meta">
+    <span>📅 12月26日 周六</span>
+    <span>🍜 11:30 太阳宫午饭</span>
+    <span>🏠 下午好心夫妇家</span>
+    <span>👋 20:00 前散场</span>
+  </div>
+  <span class="snow" style="left:8%;  animation-duration:9s;  animation-delay:0s">❄</span>
+  <span class="snow" style="left:22%; animation-duration:11s; animation-delay:2s">❄</span>
+  <span class="snow" style="left:38%; animation-duration:8s;  animation-delay:1s">❄</span>
+  <span class="snow" style="left:55%; animation-duration:12s; animation-delay:3s">❄</span>
+  <span class="snow" style="left:70%; animation-duration:9s;  animation-delay:1.5s">❄</span>
+  <span class="snow" style="left:85%; animation-duration:10s; animation-delay:.5s">❄</span>
+  <svg class="scene" viewBox="0 0 800 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect x="0" y="108" width="800" height="22" fill="#0e2d1d"/>
+    <g>
+      <polygon points="400,18 362,66 438,66" fill="#1d6b3f"/>
+      <polygon points="400,40 352,92 448,92" fill="#1a5c36"/>
+      <polygon points="400,64 342,114 458,114" fill="#17402a"/>
+      <rect x="392" y="112" width="16" height="14" fill="#6b4a2b"/>
+      <polygon points="400,6 403,14 411,14 405,19 407,27 400,22 393,27 395,19 389,14 397,14" fill="#ffd93d"/>
+      <circle cx="382" cy="62" r="4" fill="#ff6b6b"/>
+      <circle cx="418" cy="62" r="4" fill="#ffd93d"/>
+      <circle cx="400" cy="88" r="4" fill="#ff6b6b"/>
+      <circle cx="372" cy="88" r="4" fill="#6bcbef"/>
+      <circle cx="428" cy="88" r="4" fill="#95e08b"/>
+      <circle cx="388" cy="108" r="4" fill="#ffd93d"/>
+      <circle cx="414" cy="108" r="4" fill="#ff6b6b"/>
+    </g>
+    <g>
+      <rect x="300" y="92" width="34" height="26" rx="3" fill="#b5233a"/>
+      <rect x="313" y="92" width="8" height="26" fill="#d9a441"/>
+      <rect x="466" y="96" width="30" height="22" rx="3" fill="#d9a441"/>
+      <rect x="477" y="96" width="7" height="22" fill="#b5233a"/>
+      <rect x="262" y="100" width="26" height="18" rx="3" fill="#2f6fb2"/>
+      <rect x="271" y="100" width="7" height="18" fill="#fff" opacity=".7"/>
+    </g>
+    <g fill="#1a5c36">
+      <polygon points="120,60 96,96 144,96"/>
+      <polygon points="120,80 90,118 150,118"/>
+      <polygon points="680,66 658,98 702,98"/>
+      <polygon points="680,84 652,118 708,118"/>
+    </g>
+    <rect x="112" y="116" width="14" height="10" fill="#6b4a2b"/>
+    <rect x="672" y="116" width="14" height="10" fill="#6b4a2b"/>
+  </svg>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track">
+    <span>🥢 精灵开工宴</span><i>→</i><span>⭐ 收集星星</span><i>→</i><span>🏆 星星榜</span><i>→</i><span>🎁 礼物舱开启</span><i>→</i><span>😈 捣蛋精灵漂流</span><i>→</i><span>✨ 愿望揭晓</span><i>→</i><span>🍲 平安夜大餐</span><i>→</i><span>📸 精灵全家福</span><i>→</i>
+    <span>🥢 精灵开工宴</span><i>→</i><span>⭐ 收集星星</span><i>→</i><span>🏆 星星榜</span><i>→</i><span>🎁 礼物舱开启</span><i>→</i><span>😈 捣蛋精灵漂流</span><i>→</i><span>✨ 愿望揭晓</span><i>→</i><span>🍲 平安夜大餐</span><i>→</i><span>📸 精灵全家福</span><i>→</i>
+  </div>
+</div>
+
+  <div class="wrap">
+
+  <div class="panel phase-day">
+    <div class="phase-head"><span class="ph-ic">☀️</span><h2>白天场</h2><span class="ph-time">11:30 – 16:50</span></div>
+    <ul class="tl">
+      <li><span class="time">11:30</span><span class="ic ic-r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18c0 4.4-3.6 7-9 7s-9-2.6-9-7z"/><path d="M8.5 7.5c-.8-1.2.8-2 0-3.2M15.5 7.5c-.8-1.2.8-2 0-3.2"/></svg></span><div class="what"><b>精灵开工宴 · 太阳宫午饭</b><small>瑞虹路 181 号，4 号线临平路站 1 号口直通商场</small>
+        <details class="lunch">
+          <summary>午饭吃什么？8 人大桌需提前订</summary>
+          <div class="lunch-body">
+            <div class="rest recommend"><div class="rank">荐</div><div><h3>漢舍中国菜馆臻选店</h3><p>太阳宫 6 层 · 本帮江浙菜 · 吃完直接转场最顺</p><div class="tags"><span>包厢</span><span>8-10 人大桌</span><span>可预订</span></div></div></div>
+            <div class="rest"><div class="rank">2</div><div><h3>尚海公馆（瑞虹坊店）</h3><p>临平路 123 号瑞虹坊 2 楼 · 本帮菜 4.7 分 · 临平路站 4 号口</p><div class="tags"><span>10 人以下包厢</span><span>可包场</span><span>可预订</span></div></div></div>
+            <div class="rest"><div class="rank">3</div><div><h3>洋老土顺德粤菜（月亮湾 3 楼）</h3><p>顺德粤菜 · 包厢宽敞</p><div class="tags"><span>10-20 人包厢</span><span>可预订</span></div></div></div>
+            <div class="rest"><div class="rank">4</div><div><h3>膳道（溧阳路 1155 号 3 楼）</h3><p>老洋房融合菜 · 环境复古安静</p><div class="tags"><span>10-20 人包厢</span><span>景观位</span><span>可预订</span></div></div></div>
+            <div class="rest"><div class="rank">5</div><div><h3>草根夜档 · 潮汕小炒（月亮湾）</h3><p>潮汕排档 · 热闹有锅气</p><div class="tags"><span>8-10 人大桌</span><span class="warn">不可预订 · 周六要早去占位</span></div></div></div>
+            <div class="book-note">⚠️ 周六中午是聚餐高峰：今天群里投票选一家，明天打电话订 8 人包厢/大桌</div>
+          </div>
+        </details>
+      </div></li>
+      <li><span class="time">13:15</span><span class="ic ic-y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16l-1.6 9.5H5.6z"/><path d="M8.5 10 11 4.5M15.5 10 13 4.5"/><path d="M8.5 14h7"/></svg></span><div class="what"><b>后勤补给 · 七鲜买火锅食材 → 回"工厂"</b><small>晚上的菜顺手买齐，拎到好心夫妇家（太阳宫附近，走几步就到）</small></div></li>
+      <li><span class="time">14:00</span><span class="ic ic-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h10a2 2 0 0 1 2 2V19H7a2 2 0 0 1-2-2z"/><path d="M8.5 8.5h6M8.5 12h6M8.5 15.5h4"/></svg></span><div class="what"><b>收集星星 ·《摸鱼》上半场</b><small>剧本杀开打：读本、摘桃子、画大饼、甩锅 —— 全程攒星星</small></div></li>
+    </ul>
+  </div>
+
+  <div class="panel phase-night">
+    <div class="phase-head"><span class="ph-ic">🌙</span><h2>夜晚场</h2><span class="ph-time">16:50 – 20:00</span></div>
+    <ul class="tl">
+      <li><span class="time">16:50</span><span class="ic ic-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8 8 0 1 1 10.5 4a6.6 6.6 0 0 0 9.5 9.5z"/></svg></span><div class="what"><b>收集星星 ·《摸鱼》下半场 + 结局</b><small>16:55 日落，天黑后打最终局</small></div></li>
+      <li><span class="time">17:45</span><span class="ic ic-y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4.5h8V9a4 4 0 0 1-8 0z"/><path d="M8 5.5H4.8a3.2 3.2 0 0 0 3.2 3.7M16 5.5h3.2a3.2 3.2 0 0 1-3.2 3.7"/><path d="M12 13v3.5M8.5 20h7M9.8 16.5h4.4V20H9.8z"/></svg></span><div class="what"><b>星星榜公布 · CP 排名</b><small>结算各 CP 收集的星星，排出第 1 到第 4</small></div></li>
+      <li><span class="time">18:00</span><span class="ic ic-r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="9.5" rx="1.5"/><path d="M12 10v9.5M4 14.5h16"/><path d="M12 10c-2.2 0-4-1.4-4-3 0-1.4 1.2-2.2 2.2-1.6C11.4 6.1 12 8 12 10zm0 0c2.2 0 4-1.4 4-3 0-1.4-1.2-2.2-2.2-1.6C12.6 6.1 12 8 12 10z"/></svg></span><div class="what"><b>礼物舱开启 · 按榜选盲盒</b><small>第 1 名先挑，盲选，不许掂不许摇</small></div></li>
+      <li><span class="time">18:10</span><span class="ic ic-r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10.5l-3-3M17 16H6.5l3 3"/></svg></span><div class="what"><b>捣蛋精灵漂流 · 盲偷</b><small>全程不拆封！凭包装和直觉强制交换 😈</small></div></li>
+      <li><span class="time">18:25</span><span class="ic ic-r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 12 9l8 3.5v6L12 22l-8-3.5z"/><path d="m12 9-.01 4"/><path d="M12 2.2l.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2L8.7 4.3l2-.3z"/></svg></span><div class="what"><b>愿望揭晓 · 同时开箱</b><small>尘埃落定后同时拆：偷到的是宝是雷，此刻揭晓</small></div></li>
+      <li><span class="time">18:35</span><span class="ic ic-y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14.5" r="4.5"/><path d="M12 12.8l.9 1.8 2 .3-1.5 1.4.4 2-1.8-.9-1.8.9.4-2-1.5-1.4 2-.3z"/><path d="M8.5 10.5 6.5 4h4l1.5 3 1.5-3h4l-2 6.5"/></svg></span><div class="what"><b>精灵勋章：最佳摸鱼王 / 最佳甩锅侠 / 最佳演技</b></div></li>
+      <li><span class="time">18:50</span><span class="ic ic-r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2 12h2M20 12h2M12 11V8.5"/><path d="M9 6.5c-.9-1.2.9-2.2 0-3.5M15 6.5c-.9-1.2.9-2.2 0-3.5"/></svg></span><div class="what"><b>平安夜大餐 · 火锅 + 披萨炸鸡</b><small>下午买的食材开涮，外卖补位不怕一锅不够</small></div></li>
+      <li><span class="time">19:50</span><span class="ic ic-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="12" cy="14" r="3.2"/><path d="M9 8l1.4-2.8h3.2L15 8"/></svg></span><div class="what"><b>精灵全家福 · 散场</b><small>8 点前各回各家</small></div></li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>玩法规则</h2>
+    <div class="step"><div class="n">壹</div><div class="t"><b>收集圣诞星星</b><small>《摸鱼》全程积分，结束后按 CP 合计星星数排出第 1 到第 4 名</small></div></div>
+    <div class="step"><div class="n">贰</div><div class="t"><b>礼物舱开启</b><small>每对 CP 提前备 1 个圣诞主题盲盒（不署名），排名高的先挑</small></div></div>
+    <div class="step"><div class="n">叁</div><div class="t"><b>捣蛋精灵漂流 · 盲偷</b><small>盲盒全程不拆封，强制交换（规则见下）</small></div></div>
+    <div class="step"><div class="n">肆</div><div class="t"><b>愿望揭晓</b><small>尘埃落定后同时开箱 —— 偷到的是宝是雷此刻才见分晓</small></div></div>
+    <div class="tip" style="line-height:1.9">
+      <b>捣蛋精灵漂流规则（全程不拆封）：</b><br>
+      ① 全程不拆封 —— 只能凭包装和直觉出手<br>② 从第 4 名开始行动，再到 3、2、1 名，没摸赢的 CP 先出手<br>
+      ③ 轮到你，二选一：跟任意一对<b>交换</b>礼物，或<b>保住自己的</b>（过）<br>
+      ④ 不许立刻换回来：A 刚换走你的，你这一轮不能直接找 A 换回<br>
+      ⑤ 每份礼物最多被换走 2 次，到第 3 个主人手里就<b>永久锁定</b><br>
+      ⑥ 玩 2 轮（或连续一圈没人想换就提前结束），手里是什么带什么回家
+      <table class="mini">
+        <tr><td>第 4 名 D</td><td>用自己的④换走 B 的②</td><td>D② / B④</td></tr>
+        <tr><td>第 3 名 C</td><td>用③换 D 刚拿到的②</td><td>C② / D③，②换过 2 次 → 锁定归 C</td></tr>
+        <tr><td>第 2 名 B</td><td>用④换 A 的①</td><td>B① / A④</td></tr>
+        <tr><td>第 1 名 A</td><td>用④换 D 的③</td><td>A③ / D④</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel bring">
+    <h2>要带什么</h2>
+    <ul>
+      <li><b>每对 CP</b>：1 个圣诞主题盲盒（预算群里投票定），包装好、不署名</li>
+      <li><b>每个人</b>：一颗想摸鱼的心 + 一副放得开的嗓子</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>交通 & 其他</h2>
+    <ul class="tl">
+      <li><span class="time">地铁</span><span class="ic ic-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="13" rx="2.5"/><path d="M5 10.5h14M9 20l1.5-3.5M15 20l-1.5-3.5"/><circle cx="9" cy="13.5" r=".9" fill="currentColor"/><circle cx="15" cy="13.5" r=".9" fill="currentColor"/></svg></span><div class="what">4 号线临平路站 1 号口，直通太阳宫商场</div></li>
+      <li><span class="time">开车</span><span class="ic ic-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 7 7h10l2 5.5"/><rect x="4" y="12.5" width="16" height="5.5" rx="1.5"/><circle cx="8" cy="18" r="1.6"/><circle cx="16" cy="18" r="1.6"/></svg></span><div class="what">太阳宫地下停车场（瑞虹路 181 号）</div></li>
+      <li><span class="time">费用</span><span class="ic ic-y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M9 9.2c0-1.2 6-1.4 6 .2 0 1.9-6 1.7-6 3.6 0 1.6 6 1.4 6 .2"/></svg></span><div class="what">午饭晚饭 AA，道具公共部分先垫后收款</div></li>
+      <li><span class="time">天气</span><span class="ic ic-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M12 19v2M4.2 6.2l1.4 1.4M18.4 16.4l1.4 1.4M3 12h2M19 12h2M4.2 17.8l1.4-1.4M18.4 7.6l1.4-1.4"/><circle cx="12" cy="12" r="3.5"/></svg></span><div class="what">12 月底上海湿冷，出门穿厚点，下午全程室内</div></li>
+    </ul>
+  </div>
+
+  <footer>
+    <svg width="180" height="54" viewBox="0 0 180 54" aria-hidden="true" style="margin-bottom:8px">
+      <polygon points="90,8 76,28 104,28" fill="#1d6b3f"/>
+      <polygon points="90,20 72,42 108,42" fill="#17402a"/>
+      <rect x="86" y="42" width="8" height="8" fill="#6b4a2b"/>
+      <polygon points="90,1 91.5,5 95.5,5 92.5,7.5 93.5,11 90,9 86.5,11 87.5,7.5 84.5,5 88.5,5" fill="#d9a441"/>
+      <circle cx="82" cy="26" r="2.2" fill="#b5233a"/>
+      <circle cx="98" cy="26" r="2.2" fill="#d9a441"/>
+      <circle cx="90" cy="36" r="2.2" fill="#b5233a"/>
+      <rect x="40" y="36" width="20" height="14" rx="2" fill="#b5233a"/>
+      <rect x="48" y="36" width="4" height="14" fill="#d9a441"/>
+      <rect x="122" y="38" width="18" height="12" rx="2" fill="#d9a441"/>
+      <rect x="129" y="38" width="4" height="12" fill="#b5233a"/>
+    </svg>
+    <br>
+    🎄 摸鱼不摸鱼，来了才知道 · 有问题群里喊一声 🎄
+  </footer>
+
+</div>
+</body>
+</html>
